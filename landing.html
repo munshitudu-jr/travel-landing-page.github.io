@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YatraNova — Find Your Next Escape</title>
+    <meta
+      name="description"
+      content="A crisp, modern travel landing page with bold imagery and clean UI."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        --glass: rgba(120, 45, 50, 0.08);
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, Segoe UI,
+          Roboto, "Helvetica Neue", Arial, "Noto Sans", "orang Color Emoji",
+          "Segoe UI Emoji";
+      }
+      .backdrop-blur-2xl {
+        backdrop-filter: blur(24px);
+      }
+      /* Simple float animation for decorative blobs */
+      @keyframes floaty {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-12px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+      .floaty {
+        animation: floaty 8s ease-in-out infinite;
+      }
+    </style>
+  </head>
+  <body class="bg-stone-500 text-white">
+    <!-- Decorative background gradients -->
+    <div aria-hidden class="fixed inset-0 -z-10 overflow-hidden">
+      <div
+        class="absolute -top-24 -left-24 h-[42rem] w-[42rem] rounded-full bg-fuchsia-500/20 blur-3xl floaty"
+      ></div>
+      <div
+        class="absolute -bottom-24 -right-24 h-[36rem] w-[36rem] rounded-full bg-cyan-400/20 blur-3xl floaty"
+        style="animation-delay: -4s"
+      ></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-40">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div
+          class="mt-4 mb-4 flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur-xl"
+        >
+          <a href="#" class="flex items-center gap-3">
+            <span
+              class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-fuchsia-400 to-cyan-400 text-slate-900 font-black"
+              >Y</span
+            >
+            <span class="text-lg font-semibold tracking-tight">YatraNova</span>
+          </a>
+          <nav class="hidden md:flex items-center gap-8 text-sm text-white/80">
+            <a href="#destinations" class="hover:text-white transition"
+              >Destinations</a
+            >
+            <a href="#deals" class="hover:text-white transition">Deals</a>
+            <a href="#stories" class="hover:text-white transition">Stories</a>
+            <a href="#contact" class="hover:text-white transition">Contact</a>
+          </nav>
+          <a
+            href="#deals"
+            class="rounded-xl bg-white text-slate-900 px-4 py-2 text-sm font-semibold shadow-lg shadow-white/10 hover:shadow-cyan-100 hover:bg-amber-100 active:scale-[.98] transition"
+            >Book now</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="relative">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div
+          class="relative overflow-hidden rounded-3xl border border-white/10"
+        >
+          <!-- Attractive cover image -->
+          <div
+            class="relative h-[70vh] min-h-[520px] w-full bg-cover bg-center"
+            style="
+              background-image: url('view.webp');
+            "
+          >
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/30 to-slate-900/20"
+            ></div>
+            <div
+              class="absolute inset-0 p-6 sm:p-10 lg:p-14 flex flex-col justify-end"
+            >
+              <div class="max-w-3xl">
+                <span
+                  class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-medium backdrop-blur-2xl border border-white/20"
+                >
+                  ✈️ Trending now • On India Travel 2025
+                </span>
+                <h1
+                  class="mt-4 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05]"
+                >
+                  Find your next
+                  <span
+                    class="bg-gradient-to-r from-fuchsia-400 to-cyan-300 bg-clip-text text-transparent"
+                    >wow</span
+                  >
+                </h1>
+                <p class="mt-4 text-white/80 text-base sm:text-lg">
+                  Hand‑picked trips, flexible pricing, and photo‑perfect stays.
+                  Your dream vacation is three clicks away.
+                </p>
+                <form
+                  class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-5"
+                  onsubmit="event.preventDefault()"
+                >
+                  <input
+                    type="text"
+                    placeholder="Where to? (e.g., Bali)"
+                    class="sm:col-span-2 w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-fuchsia-400/60"
+                  />
+                  <input
+                    type="date"
+                    class="max-w-full rounded-xl border border-white/20 bg-white/15 px-4 py-3 text-sm placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-fuchsia-400/30"
+                  />
+                  <select
+                    class="w-full rounded-xl border bg-white/10 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-fuchsia-400/60"
+                  >
+                    <option class="text-amber-900">0 travelers</option>
+                    <option class="text-amber-900">2 travelers</option>
+                    <option class="text-amber-900">1 traveler</option>
+                    <option class="text-amber-700">3 travelers</option>
+                    <option class="text-amber-800">4+ travelers</option>
+                  </select>
+                  <button
+                    class="w-full rounded-xl bg-gradient-to-r from-fuchsia-400 to-cyan-300 px-4 py-3 text-slate-900 font-bold shadow-lg shadow-fuchsia-400/20 hover:opacity-90 active:scale-[.99] transition"
+                  >
+                    Search trips
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trust badges -->
+        <div
+          class="mx-auto mt-6 grid max-w-5xl grid-cols-2 gap-3 sm:grid-cols-4 text-xs text-white/70"
+        >
+          <div
+            class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-center"
+          >
+            No hidden fees
+          </div>
+          <div
+            class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-center"
+          >
+            24/7 support
+          </div>
+          <div
+            class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-center"
+          >
+            Best‑price match
+          </div>
+          <div
+            class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-center"
+          >
+            Free cancellations*
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESTINATIONS -->
+    <section id="destinations" class="relative py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex items-end justify-between gap-6">
+          <div>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">
+              Curated destinations
+            </h2>
+            <p class="mt-2 text-white/70 max-w-2xl">
+              Handpicked places layered with culture, cuisine, and postcard
+              views.
+            </p>
+          </div>
+          <a
+            href="#"
+            class="hidden sm:inline-flex rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-sm hover:bg-white/10 transition"
+            >See all</a
+          >
+        </div>
+
+        <div
+          class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 shadow-amber-50 cursor-pointer"
+        >
+          <!-- Card 1 -->
+          <article
+            class="group overflow-hidden rounded-3xl border border-white/10 bg-white/5 hover:bg-amber-200/10 transition shadow-amber-50 hover:shadow-amber-50"
+          >
+            <div
+              class="relative h-56 bg-cover bg-center hover:h-56.5 transition"
+              style="background-image: url('jaipur.webp')"
+            >
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-900/10"
+              ></div>
+              <span
+                class="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-slate-900"
+                >Jaipur (Rajsthan)</span
+              >
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold">Hawa Mahal</h3>
+              <p class="mt-1 text-sm text-white/70">
+                The ‘Pink City’ earned its name from the salmon-hued façades of
+                its Old City, of which the most striking examples are the grand
+                City Palace and Hawa Mahal.
+              </p>
+              <div class="mt-4 flex items-center justify-between">
+                <div class="text-sm text-white/60">4N/5D • Guided</div>
+                <button
+                  class="rounded-xl bg-white text-slate-900 px-3 py-2 text-sm font-semibold"
+                >
+                  View deals >
+                </button>
+              </div>
+            </div>
+          </article>
+          <!-- Card 2 -->
+          <article
+            class="group overflow-hidden rounded-3xl border border-white/10 bg-white/5 hover:bg-amber-200/10 transition"
+          >
+            <div
+              class="relative h-56 bg-cover bg-center"
+              style="background-image: url('mumbai.webp')"
+            >
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-900/10"
+              ></div>
+              <span
+                class="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-slate-900"
+                >Mumbai</span
+              >
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold">Gateway of India</h3>
+              <p class="mt-1 text-sm text-white/70">
+                The birthplace of Bollywood <br />and India’s financial hub,
+                Mumbai is a city of contrasts: colonial architecture, bustling
+                bazaars,
+              </p>
+              <div class="mt-4 flex items-center justify-between">
+                <div class="text-sm text-white/60">3N/4D • Self‑paced</div>
+                <button
+                  class="rounded-xl bg-white text-slate-900 px-3 py-2 text-sm font-semibold"
+                >
+                  View deals
+                </button>
+              </div>
+            </div>
+          </article>
+          <!-- Card 3 -->
+          <article
+            class="group overflow-hidden rounded-3xl border border-white/10 bg-white/5 hover:bg-amber-200/10 transition "
+          >
+            <div
+              class="relative h-56 bg-cover bg-center  "
+              style="
+                background-image: url('kedar.webp');
+              "
+            >
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-900/10"
+              ></div>
+              <span
+                class="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-slate-900"
+                >Rishikesh (Utrakhand)</span
+              >
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold">Kedarnath Temples</h3>
+              <p class="mt-1 text-sm text-white/70">
+                “Experience the divine aura of Kedarnath, nestled in the majestic Himalayas.”
+
+               “A journey of faith, peace, and breathtaking mountain views.” 
+              </p>
+              <div class="mt-4 flex items-center justify-between">
+                <div class="text-sm text-white/60">5N/6D • Guided</div>
+                <button
+                  class="rounded-xl bg-white text-slate-900 px-3 py-2 text-sm font-semibold"
+                >
+                  View deals
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEALS / FEATURES -->
+    <section id="deals" class="relative py-20 ">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div
+            class="col-span-2 overflow-hidden rounded-3xl border border-white/10 bg-[linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,255,255,0.04))] p-8 hover:bg-slate-600/15 shadow-2xl shadow-fuchsia-400/20 active:scale-[.98] transition"
+          >
+            <h3 class="text-2xl font-bold">This week’s hot deal</h3>
+            <p class="mt-2 text-white/70">
+              Save up to 35% on handpicked bundles. Limited seats.
+            </p>
+            <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-3">
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                <div class="text-sm text-white/60">Hotel + Flights</div>
+                <div class="mt-1 text-2xl font-extrabold">Bundle & save</div>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                <div class="text-sm text-white/60">Free upgrades</div>
+                <div class="mt-1 text-2xl font-extrabold">Suite dreams</div>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                <div class="text-sm text-white/60">Flexible dates</div>
+                <div class="mt-1 text-2xl font-extrabold">Zero stress</div>
+              </div>
+            </div>
+            <a
+              href="#"
+              class="mt-6 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 font-semibold text-slate-900"
+              >Grab the deal →</a
+            >
+          </div>
+          <div
+            class="overflow-hidden rounded-3xl border border-white/10 bg-white/5  hover:bg-amber-300/10 transition"
+          >
+            <img
+              alt="coastal escape"
+              class="h-56 w-full object-cover"
+              src="udaipur.webp"
+            />
+            <div class="p-6">
+              <h4 class="text-xl font-bold">Venice of the East (Udaipur)</h4>
+              <p class="mt-1 text-sm text-white/70">
+                Overwater villas from
+                <span class="font-bold text-emerald-400"> &#8360;1500</span>/
+                <b class="text-amber-600">night</b>. 48‑hour cancelation.
+              </p>
+              <button
+                class="mt-4 w-full rounded-xl bg-gradient-to-r from-fuchsia-400 to-cyan-300 px-4 py-3 text-slate-900 font-bold "
+              >
+                Unlock offer
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORIES / TESTIMONIALS -->
+    <section id="stories" class="relative py-5 ">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">
+            Real travelers, real magic
+          </h2>
+          <p class="mt-2 text-white/70">
+            Our community shares tips, itineraries, and hidden gems.
+          </p>
+        </div>
+        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <blockquote class="rounded-3xl border border-white/10 bg-white/5 p-6">
+            <p class="text-white/90">
+              “Memorable moment with friend at new place. The place where the soul finds peace. ” <br> <span class="justify-baseline text-blue-100 ">“Travel solo with confidence — safe stays, flexible plans, and 24/7 support.” </span>
+            </p>
+            <footer class="mt-4 text-sm text-white/60">
+              — <span class="text-fuchsia-300 font-bold  -space-x-10">Maikal  Zxt.</span>,  Traveler(coordinates)
+            </footer>
+          </blockquote>
+          <blockquote class="rounded-3xl border border-white/10 bg-white/5 p-6">
+            <p class="text-white/90">
+              “Booked two hours before for Travel. Wanderly’s support your Happy journey .” <br>Record your every activity
+            </p>
+            <footer class="mt-4 text-sm text-white/60">
+              — <span class="text-lime-500 font-bold" >Suraj  R.</span> , Repoter (Management)
+            </footer>
+          </blockquote>
+          <blockquote class="rounded-3xl border border-white/10 bg-white/5 p-6">
+            <p class="text-white/90">
+              “That Santorini sunset? Exactly like the photos. Maybe better.”
+            </p>
+            <footer class="mt-4 text-sm text-white/60">
+              — <span class="text-emerald-200 font-bold ">Premlal K. jr</span>, Photographer
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="relative py-10">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-6">
+          <img
+            class="h-40 w-full rounded-2xl object-cover"
+            src="https://images.unsplash.com/photo-1483683804023-6ccdb62f86ef?q=80&w=1200&auto=format&fit=crop"
+            alt="mountains"
+          />
+          <img
+            class="h-40 w-full rounded-2xl object-cover"
+            src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&w=1200&auto=format&fit=crop"
+            alt="city"
+          />
+          <img
+            class="h-40 w-full rounded-2xl object-cover"
+            src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?q=80&w=1200&auto=format&fit=crop"
+            alt="coast"
+          />
+          <img
+            class="h-40 w-full rounded-2xl object-cover"
+            src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1200&auto=format&fit=crop"
+            alt="desert"
+          />
+          <img class="h-40 w-full rounded-2xl object-cover" src="road.webp" alt="">
+         
+    
+          <img
+            class="h-40 w-full rounded-2xl object-cover"
+            src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?q=80&w=1200&auto=format&fit=crop"
+            alt="island"
+          />
+        </div>
+      </div>
+    </section>
+    <map>
+      <iframe
+        class="w-full h-96 border-b-2 border-t-2 shadow-2xl rounded-3xl items-center justify-center mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
+        src="https://www.google.com/maps/d/embed?mid=1zHCNYzBhBl76dngLgYOa-v2i52qOp1c&amp;ehbc=2E312F"
+        title="Map of Places to Visit in India"
+      ></iframe>
+    </map>
+
+    <!-- CTA -->
+    <section class="relative py-20 ">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div
+          class="overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-r from-fuchsia-500/20 to-cyan-500/20 p-10"
+        >
+          <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+            <div class="md:col-span-2">
+              <h3 class="text-3xl font-extrabold">Ready, set, wander.</h3>
+              <p class="mt-2 text-white/80">
+                Join 250k+ travelers who get weekly deals and bite‑size
+                itineraries.
+              </p>
+              <form
+                class="mt-6 flex w-full max-w-xl gap-3"
+                onsubmit="event.preventDefault()"
+              >
+                <input
+                  type="email"
+                  placeholder="you@example.com"
+                  class="flex-1 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-cyan-400/60"
+                />
+                <button
+                  class="rounded-xl bg-white px-5 py-3 font-semibold text-slate-900 hover:bg-amber-600/40"
+                >
+                  Subscribe
+                </button>
+              </form>
+            </div>
+            <div class="hidden md:flex items-center justify-center">
+              <div
+                class="rounded-3xl border border-white/10 bg-white/5 p-6 text-center"
+              >
+                <div class="text-5xl font-black">4.9</div>
+                <div class="mt-1 text-xs text-white/60">Average rating</div>
+                <div aria-hidden class="mt-3">⭐⭐⭐⭐</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact" class="relative pb-12 bg-stone-700/40 rounded-t-3xl">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 gap-8 sm:grid-cols-4">
+          <div>
+            <h4 class="font-semibold">Company</h4>
+            <ul class="mt-3 space-y-2 text-sm text-white/70">
+              <li><a href="#" class="hover:text-white">About</a></li>
+              <li><a href="#" class="hover:text-white">Careers</a></li>
+              <li><a href="#" class="hover:text-white">Press</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold">Explore</h4>
+            <ul class="mt-3 space-y-2 text-sm text-white/70">
+              <li>
+                <a href="#destinations" class="hover:text-white"
+                  >Destinations</a
+                >
+              </li>
+              <li><a href="#deals" class="hover:text-white">Deals</a></li>
+              <li><a href="#stories" class="hover:text-white">Stories</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold">Help</h4>
+            <ul class="mt-3 space-y-2 text-sm text-white/70">
+              <li><a href="#" class="hover:text-white">Support</a></li>
+              <li>
+                <a href="#" class="hover:text-white">Cancellation policy</a>
+              </li>
+              <li><a href="#" class="hover:text-white">Terms & privacy</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold">Get the app</h4>
+            <div class="mt-3 flex gap-3">
+              <a
+                class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm"
+                href="#"
+                >App Store</a
+              >
+              <a
+                class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm"
+                href="#"
+                >Google Play</a
+              >
+            </div>
+          </div>
+        </div>
+        <div
+          class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/60 sm:flex-row"
+        >
+          <p>© <span id="year"></span> Wanderly, Inc. All rights reserved. <br ><span class="ml-12">By-Munshi-Jr</span></p>
+          
+          <div class="flex items-center gap-3">
+          <div class="flex items-center gap-1 cursor-pointer">
+            <img class="size-5" src="teli.png" alt=""><a
+              href="https://t.me/CodeBoywebdev"
+              aria-label="Telegram" target="_blank"
+              class="hover:text-white"
+              >Telegram</a
+            >
+            </div>
+
+            <div class="flex items-center cursor-pointer gap-0">
+            <img  class="size-7" src="lin.png" alt=""   > <a 
+              href="https://www.linkedin.com/in/munshi-tudu-235782293/"
+              aria-label="Linkedin" target="_blank" 
+              class="hover:text-white"
+              >Linkedin</a
+            >
+            </div>
+          <div class="flex items-center gap-1 cursor-pointer">
+            <img class="size-5" src="git2.webp" alt="">
+            <a
+              href="https://github.com/munshitudu-jr"
+              aria-label="GitHub" target="_blank"
+              class="hover:text-white"
+              >GitHub</a
+            >
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Update year automatically
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
